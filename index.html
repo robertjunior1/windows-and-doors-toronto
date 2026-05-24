@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="GTA Direct Windows & Doors - Premium window and door installation services in Toronto and the Greater Toronto Area. Energy-efficient, custom solutions for residential and commercial properties.">
+    <title>GTA Direct Windows & Doors | Toronto Window & Door Installation</title>
+    <style>
+        :root {
+            --primary: #b70d09;
+            --primary-dark: #9a0b07;
+            --secondary: #1a1a1a;
+            --accent: #ffffff;
+            --light-bg: #f8f9fa;
+            --gray-light: #eef2f5;
+            --text-dark: #2c2c2c;
+            --text-muted: #5a5a5a;
+            --shadow-sm: 0 12px 24px -8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Roboto', system-ui, sans-serif;
+            line-height: 1.5;
+            color: var(--text-dark);
+            background: white;
+            scroll-behavior: smooth;
+        }
+        .container {
+            width: 90%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--secondary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            padding: 0.9rem 0;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+            color: white;
+        }
+        .logo span {
+            color: var(--primary);
+        }
+        .logo small {
+            font-size: 0.7rem;
+            font-weight: 400;
+            display: block;
+            color: #cbd5e6;
+            letter-spacing: 0.5px;
+        }
+        nav ul {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #f0f2f8;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--primary);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 40px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 6px 14px rgba(183,13,9,0.25);
+            border: none;
+        }
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(183,13,9,0.35);
+        }
+        .hero {
+            background: linear-gradient(115deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.65) 100%), url('https://gtadirectwindowsdoors.ca/wp-content/uploads/2025/12/seal-old-wooden-window-1200x541.webp');
+            background-size: cover;
+            background-position: center;
+            padding: 5rem 0 6rem;
+            text-align: center;
+            color: white;
+        }
+        .hero-badge {
+            background: rgba(183,13,9,0.2);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--primary);
+        }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.92;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--secondary);
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem;
+            transition: var(--transition);
+            border: 1px solid #e9edf2;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid #edf2f7;
+            box-shadow: var(--shadow-sm);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        .service-icon {
+            font-size: 2.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        .article-full {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #eef2f5;
+            transition: var(--transition);
+        }
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            color: #5b6e8c;
+            font-size: 0.85rem;
+        }
+        .article-content {
+            line-height: 1.75;
+            font-size: 1.03rem;
+        }
+        .article-content h3 {
+            margin: 1.5rem 0 0.8rem;
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+        }
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 1.8rem;
+        }
+        .article-content blockquote {
+            border-left: 5px solid var(--primary);
+            background: #fef2f0;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+        .disclaimer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+        .contact-block {
+            background: var(--light-bg);
+            padding: 2.5rem;
+            border-radius: 32px;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        .map {
+            height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            margin: 2rem 0;
+            box-shadow: var(--shadow-md);
+        }
+        .clinic-image {
+            width: 100%;
+            border-radius: 32px;
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+            object-fit: cover;
+        }
+        footer {
+            background: var(--secondary);
+            color: #eef2ff;
+            padding: 3rem 0 1rem;
+            margin-top: 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-col h4 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 780px) {
+            .header-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="container header-container">
+        <div class="logo">GTA <span>Direct</span><small>Windows & Doors</small></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#whyus">Why Us</a></li>
+                <li><a href="#articles">Articles</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero section with YOUR image -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="hero-badge">🏆 Premium Windows & Doors GTA</div>
+        <h1>Premium Windows & Doors<br>Installation in Toronto</h1>
+        <p>Manufacturing, distributing and installing high-performance windows and doors across the Greater Toronto Area</p>
+        <a href="tel:6479664898" class="btn" style="margin-top: 1.8rem;">📞 Get a Free Estimate →</a>
+    </div>
+</section>
+
+<!-- FIRST IMAGE - Using YOUR exact image from your website -->
+<div class="container">
+    <img src="https://gtadirectwindowsdoors.ca/wp-content/uploads/2026/01/single-hung-and-double-hung-windows-1200x541.webp" alt="Modern single hung and double hung windows" class="clinic-image">
+    <p style="text-align: center; color: #666; margin-top: 0.5rem; font-size: 0.85rem;">Energy-efficient window installation across the GTA</p>
+</div>
+
+<!-- quick value props -->
+<section class="container">
+    <div class="feature-grid">
+        <div class="feature-card"><i class="fas fa-truck"></i><h3>Manufacturing & Distribution</h3><p>We manufacture, distribute and install — full control over quality and pricing.</p></div>
+        <div class="feature-card"><i class="fas fa-charging-station"></i><h3>Energy Efficient</h3><p>High-performance windows that reduce energy bills and increase home comfort.</p></div>
+        <div class="feature-card"><i class="fas fa-shield-alt"></i><h3>10-Year Warranty</h3><p>Comprehensive warranty on all products and professional installation.</p></div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="container">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card"><i class="fas fa-window-maximize service-icon"></i><h3>Window Installation</h3><p>Professional installation of energy-efficient windows for homes and businesses.</p></div>
+        <div class="service-card"><i class="fas fa-door-open service-icon"></i><h3>Door Installation</h3><p>Expert installation of entry doors, patio doors, French doors and more.</p></div>
+        <div class="service-card"><i class="fas fa-home service-icon"></i><h3>Residential Services</h3><p>Complete window and door solutions tailored to your home's architecture.</p></div>
+        <div class="service-card"><i class="fas fa-building service-icon"></i><h3>Commercial Services</h3><p>High-performance windows and doors for offices, retail spaces and buildings.</p></div>
+        <div class="service-card"><i class="fas fa-paint-roller service-icon"></i><h3>Custom Solutions</h3><p>Tailored window and door designs to meet your specific needs and style.</p></div>
+        <div class="service-card"><i class="fas fa-calculator service-icon"></i><h3>Free Estimates</h3><p>No-obligation quotes for all your window and door projects.</p></div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section id="whyus" class="container" style="background: #fef2f0; border-radius: 48px; padding: 2rem 1.5rem; margin: 2rem auto;">
+    <h2 class="section-title">Why Choose GTA Direct?</h2>
+    <div class="feature-grid" style="margin-bottom: 0;">
+        <div class="feature-card" style="background: white;"><i class="fas fa-industry"></i><h3>Direct Manufacturer</h3><p>No middlemen — competitive factory-direct pricing and quality control.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-tape"></i><h3>Precision Installation</h3><p>Certified installers with years of experience across the GTA.</p></div>
+        <div class="feature-card" style="background: white;"><i class="fas fa-leaf"></i><h3>Energy Star Certified</h3><p>Products that meet strict energy efficiency guidelines, saving you money.</p></div>
+    </div>
+</section>
+
+<!-- SECOND IMAGE - Using YOUR second image from your website -->
+<div class="container">
+    <img src="https://gtadirectwindowsdoors.ca/wp-content/uploads/2025/12/seal-old-wooden-window-1200x541.webp" alt="Old wooden window replacement" class="clinic-image">
+    <p style="text-align: center; color: #666; margin-top: 0.5rem; font-size: 0.85rem;">Expert window replacement and installation services</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- ========== 📝 COMPLETE ARTICLE SECTION ===================== -->
+<!-- ========== REPLACE WITH YOUR FULL ARTICLE TEXT ============ -->
+<!-- ============================================================ -->
+<section id="articles" class="container">
+    <h2 class="section-title">Window & Door Insights</h2>
+    
+<h1>Why Homeowners Choose Professional Windows and Doors Services in Toronto</h1>
+
+<p>Your home’s windows and doors play a major role in comfort, security, energy efficiency, and overall property value. Old or poorly installed windows and doors can lead to drafts, rising energy bills, outside noise, moisture problems, and reduced curb appeal. Many homeowners searching for modern home improvement solutions begin by looking for trusted <a href="https://gtadirectwindowsdoors.ca/"><strong>windows and doors toronto</strong></a> services that provide high-quality products and professional installation. GTA Direct Windows & Doors offers customized solutions designed to improve the appearance, efficiency, durability, and functionality of residential properties throughout the Toronto area.</p>
+
+<p>Replacing outdated windows and doors is one of the most valuable investments homeowners can make in their property. Modern energy-efficient products help regulate indoor temperatures, improve insulation, and reduce heating and cooling costs throughout the year. In a climate like Toronto, where homes experience both harsh winters and warm summers, professionally installed windows and doors can significantly improve year-round comfort and performance.</p>
+
+<p>In addition to improving efficiency, new windows and doors can dramatically enhance the visual appearance of a home. Updated designs, modern materials, and customized finishes allow homeowners to create stylish interiors and attractive exteriors that reflect their personal preferences while increasing resale value. GTA Direct Windows & Doors provides a wide range of products designed to complement both traditional and contemporary homes.</p>
+
+<p>Professional installation is equally important when replacing windows and doors. Even high-quality products may fail to perform properly if they are installed incorrectly. Poor installation can lead to air leaks, moisture infiltration, structural issues, and reduced energy performance over time. GTA Direct Windows & Doors focuses on precision installation methods designed to maximize durability, insulation, and long-term customer satisfaction.</p>
+
+<h2>The Importance of High-Quality Windows and Doors</h2>
+
+<p>Windows and doors serve multiple important functions within a home beyond simple appearance. They contribute to security, insulation, ventilation, natural lighting, and weather protection while also affecting overall energy efficiency and comfort.</p>
+
+<p>Older windows and doors often become less effective over time due to wear, aging materials, and outdated construction methods. Drafts, condensation, difficulty opening and closing, and rising utility costs are common signs that replacement may be necessary.</p>
+
+<p>Modern window and door systems are designed with advanced materials and energy-efficient technology that help improve indoor climate control and reduce energy consumption. Features such as multi-pane glass, insulated frames, weather-resistant seals, and low-emissivity coatings contribute to better thermal performance throughout the year.</p>
+
+<p>GTA Direct Windows & Doors helps homeowners choose products tailored to their property style, climate needs, and budget while ensuring professional installation that supports long-term performance and durability.</p>
+
+<h2>How Energy-Efficient Windows Improve Home Comfort</h2>
+
+<p>Energy efficiency is one of the primary reasons homeowners choose to replace their windows. Older windows may allow significant heat loss during winter and unwanted heat transfer during summer, making indoor temperatures difficult to maintain.</p>
+
+<p>Modern energy-efficient windows are specifically designed to reduce heat transfer and improve insulation. Double-pane and triple-pane glass systems create insulating barriers that help stabilize indoor temperatures and reduce the workload placed on heating and cooling systems.</p>
+
+<p>Low-emissivity glass coatings are another important advancement in window technology. These coatings help reflect heat while still allowing natural light to enter the home. During colder months, they help retain indoor warmth, while in summer they reduce solar heat gain.</p>
+
+<p>GTA Direct Windows & Doors provides energy-efficient window options designed to help homeowners reduce utility expenses while improving year-round indoor comfort. Professionally installed windows can also help minimize drafts and eliminate cold spots near window areas.</p>
+
+<h2>The Benefits of Modern Door Replacement</h2>
+
+<p>Entry doors play a major role in both security and curb appeal. A damaged or outdated door can negatively affect the appearance of a home while also compromising insulation and safety.</p>
+
+<p>Modern exterior doors are built with durable materials designed to withstand changing weather conditions while providing improved energy performance. Fiberglass, steel, and insulated wood doors offer enhanced strength, durability, and thermal resistance compared to older door systems.</p>
+
+<p>Replacing an entry door can significantly improve the appearance of a property while creating a stronger first impression for visitors and potential buyers. Homeowners can choose from a wide variety of colors, finishes, decorative glass designs, and hardware styles to match their architectural preferences.</p>
+
+<p>GTA Direct Windows & Doors offers customized door solutions designed to balance appearance, security, and energy efficiency while enhancing the overall value and functionality of residential properties.</p>
+
+<h2>Popular Window Styles for Toronto Homes</h2>
+
+<p>Choosing the right window style is an important part of any home renovation project. Different window designs provide unique advantages related to ventilation, aesthetics, maintenance, and functionality.</p>
+
+<p>Casement windows are among the most popular choices because they provide excellent ventilation and energy efficiency. Hinged at the side and operated with a crank mechanism, casement windows create tight seals when closed, helping reduce air leakage.</p>
+
+<p>Sliding windows are commonly selected for modern homes because of their simple operation and contemporary appearance. These windows glide horizontally and work well in spaces where outward-opening windows may not be practical.</p>
+
+<p>Bay and bow windows are popular for homeowners seeking additional natural light and expanded interior space. These window styles extend outward from the home, creating visually appealing architectural features while improving room brightness and openness.</p>
+
+<p>GTA Direct Windows & Doors helps homeowners select window styles that complement both the design and functional needs of their homes while maximizing energy performance and visual appeal.</p>
+
+<h2>The Role of Professional Installation</h2>
+
+<p>Proper installation is critical for ensuring windows and doors perform as intended. Even the highest-quality products may develop problems if they are not installed correctly.</p>
+
+<p>Poor installation can lead to air leaks, water infiltration, insulation failure, structural shifting, and premature product deterioration. Gaps or uneven framing may also reduce energy efficiency and increase the likelihood of future repairs.</p>
+
+<p>Professional installers carefully measure openings, prepare surfaces, apply weatherproofing materials, and secure products according to manufacturer specifications. Attention to detail during installation helps ensure long-term durability and performance.</p>
+
+<p>GTA Direct Windows & Doors emphasizes precision craftsmanship and professional installation practices designed to maximize product lifespan, weather resistance, and energy efficiency. Proper installation also contributes to smoother operation and improved overall appearance.</p>
+
+<h2>Increasing Property Value Through Window and Door Upgrades</h2>
+
+<p>Home improvement projects involving windows and doors often provide strong returns on investment because they improve both functionality and appearance. Updated windows and doors can make a property more attractive to potential buyers while increasing market value.</p>
+
+<p>Energy-efficient upgrades are especially appealing in competitive real estate markets where buyers increasingly prioritize lower utility costs and environmentally responsible features. New windows and doors may also help improve home inspection results by addressing older materials or existing damage.</p>
+
+<p>Curb appeal is another major advantage of window and door replacement. Updated exterior features can dramatically improve a home’s visual presentation and create a more modern, well-maintained appearance.</p>
+
+<p>GTA Direct Windows & Doors works with homeowners to identify renovation solutions that align with both immediate lifestyle goals and long-term property investment objectives.</p>
+
+<h2>Noise Reduction and Indoor Comfort</h2>
+
+<p>Noise pollution is a common concern in busy urban environments such as Toronto. Older windows and doors may allow outside traffic, construction, and neighborhood noise to enter the home more easily.</p>
+
+<p>Modern insulated windows help reduce noise transmission by using multiple layers of glass and improved sealing systems. Better insulation contributes to quieter indoor spaces and a more peaceful living environment.</p>
+
+<p>Improved sealing and insulation also help reduce drafts and moisture issues that may contribute to discomfort during seasonal weather changes. Properly installed windows and doors support more stable indoor temperatures and improved air quality.</p>
+
+<p>GTA Direct Windows & Doors offers products designed to improve acoustic insulation while enhancing overall home comfort and livability.</p>
+
+<h2>Choosing the Right Materials</h2>
+
+<p>Window and door materials play an important role in durability, maintenance requirements, and energy performance. Homeowners should consider factors such as climate, aesthetics, maintenance preferences, and budget when selecting products.</p>
+
+<p>Vinyl windows are a popular choice because they offer strong energy efficiency, low maintenance requirements, and affordability. They resist moisture damage and do not require painting, making them practical for many homeowners.</p>
+
+<p>Fiberglass windows and doors are known for durability and thermal performance. These materials resist warping and expansion caused by temperature changes while providing long-lasting structural stability.</p>
+
+<p>Wood products offer classic visual appeal and natural insulation but may require more maintenance over time. GTA Direct Windows & Doors helps homeowners compare material options and choose products suited to their long-term needs and design preferences.</p>
+
+<h2>Custom Solutions for Different Home Styles</h2>
+
+<p>Every home has unique architectural characteristics that influence window and door selection. Modern homes often feature large glass panels, clean lines, and minimalist frames, while traditional properties may require more decorative or classic designs.</p>
+
+<p>Custom sizing and design options allow homeowners to maintain architectural consistency while improving functionality and efficiency. Decorative glass inserts, grille patterns, frame colors, and hardware selections all contribute to the final appearance of the project.</p>
+
+<p>Homeowners may also choose specialty windows or custom entry systems designed to create distinctive visual features that enhance curb appeal and interior lighting.</p>
+
+<p>GTA Direct Windows & Doors provides personalized consultations designed to help homeowners choose products that align with their style preferences, property layout, and renovation goals.</p>
+
+<h2>The Importance of Long-Term Durability</h2>
+
+<p>Windows and doors are long-term investments that should continue performing reliably for many years. Durability is especially important in climates like Toronto where homes experience significant seasonal temperature fluctuations, snow, rain, humidity, and strong winds.</p>
+
+<p>Modern products are designed to resist weather damage, corrosion, fading, and moisture infiltration while maintaining structural integrity and appearance over time. Quality materials combined with professional installation help reduce future maintenance and repair needs.</p>
+
+<p>Homeowners should also consider warranty coverage and product reliability when selecting replacement windows and doors. Choosing experienced professionals helps ensure products are installed properly and supported by knowledgeable service.</p>
+
+<p>GTA Direct Windows & Doors focuses on delivering durable, energy-efficient solutions tailored to the needs of Toronto homeowners. With professional installation, modern materials, and customized product options, homeowners can improve comfort, efficiency, security, and property value while creating attractive living spaces designed for long-term performance.</p>
+
+<!-- ==================== END ARTICLE ZONE ====================== -->
+
+<!-- Contact Section + Map -->
+<section id="contact" class="container">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-block">
+        <p style="max-width: 700px; margin: 0 auto 1rem;">We service Toronto, Mississauga, Brampton, Hamilton, Markham, Vaughan and more. Call us today to schedule a free estimate!</p>
+        <div class="contact-info" style="margin: 1.2rem 0;">
+            <p><strong>📞 Phone:</strong> <a href="tel:6479664898" style="color: var(--primary-dark);">(647) 966-4898</a></p>
+            <p><strong>✉️ Email:</strong> info@gtadirect.ca</p>
+            <p><strong>📍 Address:</strong> 1110 Finch Avenue West, Toronto, ON, Canada, M3J 3J4</p>
+            <p><strong>🕒 Hours:</strong> Mon–Fri 8am–6pm | Saturday 9am–3pm</p>
+        </div>
+        <a href="tel:6479664898" class="btn">📅 Call for Free Estimate</a>
+    </div>
+    <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d5762.407230345279!2d-79.474343!3d43.768632!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b2ff6f41b7677%3A0x92069ebb4f4b50ff!2sGTA%20Direct%20Windows%20%26%20Doors!5e0!3m2!1sen!2sus!4v1735371587298!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>GTA Direct Windows & Doors</h4>
+                <p>Manufacturing, distributing and installing high-performance windows and doors across the Greater Toronto Area since 2005.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Service Areas</h4>
+                <p>Toronto · Mississauga · Brampton · Hamilton · Markham · Vaughan · Richmond Hill · Oakville</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <p>📞 (647) 966-4898</p>
+                <p>✉️ info@gtadirect.ca</p>
+                <p>📍 1110 Finch Ave West, Toronto, ON</p>
+                <p>🔧 Licensed & Insured</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 GTA Direct Windows & Doors. All rights reserved. | Premium window and door installation across the GTA.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = this.getAttribute('href');
+            if (target && target !== '#') {
+                const targetElement = document.querySelector(target);
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
